@@ -15,6 +15,10 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
     "js-yaml": "^4.1.0",
     "mdast-util-to-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
@@ -32,6 +36,12 @@
     "unist-util-is": "^6.0.0"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.7",
+    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/addon-onboarding": "^10.6.7",
+    "@storybook/addon-vitest": "^10.6.7",
+    "@storybook/react-vite": "^10.6.7",
     "@types/js-yaml": "^4.0.5",
     "@types/mdast": "^4.0.0",
     "@types/react": "^18.2.15",
@@ -39,25 +49,19 @@
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
     "@vitejs/plugin-react-swc": "^4.3.3",
+    "@vitest/browser-playwright": "5.1.0",
+    "@vitest/coverage-v8": "5.1.0",
     "cypress": "^16.3.0",
     "dedent": "^1.5.1",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "eslint-plugin-storybook": "^10.6.7",
+    "playwright": "latest",
+    "storybook": "^10.6.7",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
-    "vitest": "^5.1.0",
-    "storybook": "^10.6.7",
-    "@storybook/react-vite": "^10.6.7",
-    "@chromatic-com/storybook": "latest",
-    "@storybook/addon-vitest": "^10.6.7",
-    "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/addon-onboarding": "^10.6.7",
-    "eslint-plugin-storybook": "^10.6.7",
-    "@vitest/browser-playwright": "5.1.0",
-    "@vitest/coverage-v8": "5.1.0",
-    "playwright": "latest"
+    "vitest": "^5.1.0"
   },
   "allowScripts": {
     "@swc/core@1.16.21": true,
@@ -65,6 +69,10 @@
     "cypress": true
   },
   "imports": {
-    "#*": ["./*", "./*.ts", "./*.tsx"]
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx"
+    ]
   }
 }
