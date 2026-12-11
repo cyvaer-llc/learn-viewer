@@ -9,5 +9,13 @@
     "build": "npm run build",
     "output_directory": "dist"
   },
-  "backend": {}
+  "backend": {
+    "auth": {
+      "appName": "Pathways Prototype",
+      "emailAndPassword": { "enabled": true },
+      "platform": {
+        "hostedUi": { "enabled": true }
+      }
+    }
+  }
 }

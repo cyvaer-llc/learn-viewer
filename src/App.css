@@ -28,6 +28,13 @@ header > input {
   font-size: 1em;
 }
 
+header button {
+  padding: .7em;
+  border-radius: .25em;
+  border: 1px solid darkgray;
+  font-weight: bold;
+}
+
 #root {
   display: flex;
   flex-direction: column;
