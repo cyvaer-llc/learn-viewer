@@ -1,8 +1,8 @@
-import { AuthError, createClient } from '@aws-amplifygen3/backend-client-js'
+import { AuthError, BackendClient, createClient, User } from '@aws-amplifygen3/backend-client-js';
 
-let client: ReturnType<typeof createClient> | undefined
+let client: ReturnType<typeof createClient> | undefined;
 
-export function backend() {
+export function backend(): BackendClient {
   console.log({ backendUrl: import.meta.env.AMPLIFY_BACKEND_URL!, key: import.meta.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY! });
   client ??= createClient(import.meta.env.AMPLIFY_BACKEND_URL!, import.meta.env.AMPLIFY_BACKEND_PUBLISHABLE_KEY!);
   return client;
@@ -30,7 +30,7 @@ export async function signOut() {
   }
 };
 
-export async function currentUser() {
-  const { data: { session } } = await backend().auth.getSession()
-  return session?.user ?? null
+export async function currentUser(): Promise<User | null> {
+  const { data: { session } } = await backend().auth.getSession();
+  return session?.user ?? null;
 };
