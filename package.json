@@ -43,13 +43,15 @@
     "@storybook/addon-onboarding": "^10.6.7",
     "@storybook/addon-vitest": "^10.6.7",
     "@storybook/react-vite": "^10.6.7",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/router-plugin": "^1.170.1",
     "@types/js-yaml": "^4.0.5",
     "@types/mdast": "^4.0.0",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
-    "@vitejs/plugin-react-swc": "^4.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
     "@vitest/browser-playwright": "5.1.0",
     "@vitest/coverage-v8": "5.1.0",
     "cypress": "^16.3.0",
@@ -67,7 +69,8 @@
   "allowScripts": {
     "@swc/core@1.16.21": true,
     "fsevents@2.3.3": true,
-    "cypress": true
+    "cypress": true,
+    "esbuild@0.28.2": true
   },
   "imports": {
     "#*": [

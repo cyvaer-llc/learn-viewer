@@ -1,4 +1,5 @@
 import { User } from "@aws-amplifygen3/auth-js";
+import { Link } from "@tanstack/react-router";
 
 interface AccountProps {
   user: User | null,
@@ -10,7 +11,7 @@ interface AccountProps {
 export function Account({ user, signIn, signUp, signOut }: AccountProps) {
   if (user !== null) {
     return <div className="horizontal" id="account">
-      { user.email } |
+      <Link to='/profile'>{ user.email }</Link> |
       <button onClick={ signOut }>Sign Out</button>
     </div>;
   }
