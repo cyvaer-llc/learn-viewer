@@ -10,6 +10,7 @@ type Profile = {
   registered_at: Date
 };
 
+
 // Expect only one profile to be accessible to this user.
 async function selectProfile(): Promise<[Profile | null, PostgrestError | null]> {
   const { data: profile, error } = await backend()
@@ -19,6 +20,7 @@ async function selectProfile(): Promise<[Profile | null, PostgrestError | null]>
 
   return [profile, error];
 }
+
 
 async function createProfile() {
   const user = await currentUser();
@@ -39,6 +41,7 @@ async function createProfile() {
   await backend().from('profiles').insert(profile);
 }
 
+
 async function deleteProfile(): Promise<boolean> {
   const user = await currentUser();
   if (user === null) {
@@ -52,6 +55,7 @@ async function deleteProfile(): Promise<boolean> {
   await backend().from('profiles').delete().eq('owner_id', user.id);
   return true;
 }
+
 
 export async function updatePreferredName(newName: string): Promise<[Profile | null, PostgrestError | null]> {
   const user = await currentUser();
@@ -73,8 +77,14 @@ export async function updatePreferredName(newName: string): Promise<[Profile | n
   return [profile, error];
 }
 
+
 type UseProfileBundle = [Profile | null, PostgrestError | null, boolean, () => void, () => void, (newName: string) => void];
 
+// useProfile is a custom hook that manages the user profile and some of the
+// state and mutators associated with fetching it. It also uses an abort controller
+// to interrupt any refreshes that are in progress when a component calling the hook
+// is unmounted. Without this, React in strict mode will always double-create
+// profiles when it ensures one exists for a user.
 export function useProfile(): UseProfileBundle {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<PostgrestError | null>(null);
