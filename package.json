@@ -12,14 +12,19 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "amplify": "aws amplifygen3 local run"
   },
   "dependencies": {
+    "@aws-amplifygen3/auth-js": "^1.0.0",
+    "@aws-amplifygen3/backend-client-js": "^1.0.0",
+    "@aws-amplifygen3/db-js": "^1.0.0",
+    "@aws-amplifygen3/postgrest-js": "^1.0.0",
     "js-yaml": "^4.1.0",
     "mdast-util-to-markdown": "^2.1.0",
     "mdast-util-to-string": "^4.0.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-error-boundary": "^4.0.11",
     "react-markdown": "^8.0.7",
     "react-widgets": "^5.8.4",
@@ -32,39 +37,46 @@
     "unist-util-is": "^6.0.0"
   },
   "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.7",
+    "@storybook/addon-docs": "^10.6.7",
+    "@storybook/addon-onboarding": "^10.6.7",
+    "@storybook/addon-vitest": "^10.6.7",
+    "@storybook/react-vite": "^10.6.7",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/router-plugin": "^1.170.1",
     "@types/js-yaml": "^4.0.5",
     "@types/mdast": "^4.0.0",
     "@types/react": "^18.2.15",
     "@types/react-dom": "^18.2.7",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
-    "@vitejs/plugin-react-swc": "^4.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/browser-playwright": "5.1.0",
+    "@vitest/coverage-v8": "5.1.0",
     "cypress": "^16.3.0",
     "dedent": "^1.5.1",
     "eslint": "^10.14.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "eslint-plugin-storybook": "^10.6.7",
+    "playwright": "latest",
+    "storybook": "^10.6.7",
     "typescript": "^6.0.3",
     "vite": "^8.3.5",
-    "vitest": "^5.1.0",
-    "storybook": "^10.6.7",
-    "@storybook/react-vite": "^10.6.7",
-    "@chromatic-com/storybook": "latest",
-    "@storybook/addon-vitest": "^10.6.7",
-    "@storybook/addon-a11y": "^10.6.7",
-    "@storybook/addon-docs": "^10.6.7",
-    "@storybook/addon-onboarding": "^10.6.7",
-    "eslint-plugin-storybook": "^10.6.7",
-    "@vitest/browser-playwright": "5.1.0",
-    "@vitest/coverage-v8": "5.1.0",
-    "playwright": "latest"
+    "vitest": "^5.1.0"
   },
   "allowScripts": {
     "@swc/core@1.16.21": true,
     "fsevents@2.3.3": true,
-    "cypress": true
+    "cypress": true,
+    "esbuild@0.28.2": true
   },
   "imports": {
-    "#*": ["./*", "./*.ts", "./*.tsx"]
+    "#*": [
+      "./*",
+      "./*.ts",
+      "./*.tsx"
+    ]
   }
 }

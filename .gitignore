@@ -25,3 +25,8 @@ dist-ssr
 
 *storybook.log
 storybook-static
+
+.secrets/
+/amplify.local.json
+
+routeTree.gen.ts
