@@ -11,7 +11,7 @@ type Profile = {
 };
 
 // Expect only one profile to be accessible to this user.
-async function selectProfile() {
+async function selectProfile(): Promise<[Profile | null, PostgrestError | null]> {
   const { data: profile, error } = await backend()
     .from('profiles')
     .select('*')
@@ -39,16 +39,43 @@ async function createProfile() {
   await backend().from('profiles').insert(profile);
 }
 
-export async function deleteProfile() {
+async function deleteProfile(): Promise<boolean> {
   const user = await currentUser();
   if (user === null) {
-    return;
+    return false;
+  }
+
+  if (!confirm(`Are you sure you want to delete your entire profile forever?`)) {
+    return false;
   }
 
   await backend().from('profiles').delete().eq('owner_id', user.id);
+  return true;
 }
 
-export function useProfile(): [Profile | null, PostgrestError | null, boolean, () => void] {
+export async function updatePreferredName(newName: string): Promise<[Profile | null, PostgrestError | null]> {
+  const user = await currentUser();
+  if (user === null) {
+    return [null, null];
+  }
+
+  if (!confirm(`Are you sure you want to update your name to ${newName}?`)) {
+    return [null, null];
+  }
+
+  const { data: profile, error } = await backend()
+    .from('profiles')
+    .update({ 'preferred_name': newName })
+    .eq('owner_id', user.id)
+    .select('*')
+    .single();
+
+  return [profile, error];
+}
+
+type UseProfileBundle = [Profile | null, PostgrestError | null, boolean, () => void, () => void, (newName: string) => void];
+
+export function useProfile(): UseProfileBundle {
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<PostgrestError | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -82,10 +109,22 @@ export function useProfile(): [Profile | null, PostgrestError | null, boolean, (
     };
   }, []);
 
-  const del = () => {
-    deleteProfile();
-    setProfile(null);
+  const del = async () => {
+    if (await deleteProfile()) {
+      setProfile(null);
+    }
   }
-  
-  return [profile, error, isPending, refresh, del];
+
+  const updateName = (newName: string) => {
+    startTransition(async () => {
+      let [p, e] = await updatePreferredName(newName);
+      if (p === null && e === null) {
+        return; // This means a user isn't signed in, so something's weird. Don't modify state.
+      }
+      setError(e);
+      setProfile(p);
+    })
+  }
+
+  return [profile, error, isPending, refresh, del, updateName];
 };

@@ -7,10 +7,10 @@ import Document from './components/document';
 
 export default function App() {
   return (
-    <>
+    <main className='split-screen'>
       <Course />
       <Document />
-    </>
+    </main>
   );
 }
 

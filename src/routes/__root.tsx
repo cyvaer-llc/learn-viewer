@@ -57,9 +57,7 @@ function RootComponent() {
                     <Account user={user} signIn={signIn} signUp={signUp} signOut={doSignOut} />
                 }
               </header>
-              <main className='split-screen'>
-                <Outlet />
-              </main>
+              <Outlet />
               <footer className='dark-bg'>
                 <nav className='link-section'>
                   <span>&copy;2026 Cyvaer</span>
