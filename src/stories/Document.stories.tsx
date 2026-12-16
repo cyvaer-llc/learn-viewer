@@ -28,3 +28,12 @@ const headingPayload: MarkdownPayload = {
 export const Heading = meta.story({
   render: () => <DocumentTestHarness initialMdState={headingPayload} />
 });
+
+export const EmbeddedWebComponents = meta.story({
+  render: () => <DocumentTestHarness initialMdState={
+    {
+      currentMarkdown: "# Header\nSome body text\n\n<any-web-component></any-web-component>\n\nMore body text",
+      markdownRootUrl: ""
+    }
+  } />
+});
