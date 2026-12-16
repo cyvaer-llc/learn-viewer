@@ -32,7 +32,7 @@ export const Heading = meta.story({
 export const EmbeddedWebComponents = meta.story({
   render: () => <DocumentTestHarness initialMdState={
     {
-      currentMarkdown: "# Header\nSome body text\n\n<any-web-component></any-web-component>\n\nMore body text",
+      currentMarkdown: "# Header\nSome body text\n\n<any-web-component>\n\n## Subheading\nWith *some* markdown in it! [google](google.com)\n\n</any-web-component>\n\nMore body text",
       markdownRootUrl: ""
     }
   } />
