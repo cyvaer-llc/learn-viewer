@@ -1,4 +1,8 @@
 # Architecture Decision Record
+- Title: Parsing Markdown
+- Description: Should our parsing use MDX vs. generating its own HTML?
+- Date: 2023-08-31
+- Status: Accepted
 
 ## Options
 1. Parse markdown and use custom HTML component handlers to insert React components
